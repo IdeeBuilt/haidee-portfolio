@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* offset anchored sections so the sticky nav doesn't cover headings */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background-color: rgba(6, 182, 212, 0.3);
+    color: #f1f5f9;
+  }
+
+  /* subtle custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+    border: 2px solid #0f172a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer utilities {
+  /* cyan -> indigo gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #06b6d4 0%, #818cf8 100%);
+  }
+
+  /* gradient fill for CTAs and accents */
+  .gradient-cta {
+    background-image: linear-gradient(135deg, #06b6d4 0%, #818cf8 100%);
+  }
+
+  /* soft glow lift on hover for cards & buttons */
+  .glow-hover {
+    transition:
+      box-shadow 0.3s ease,
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .glow-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(6, 182, 212, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(6, 182, 212, 0.25),
+      0 12px 48px -12px rgba(6, 182, 212, 0.35);
+  }
+
+  /* glow on the primary CTA */
+  .glow-cta {
+    box-shadow: 0 8px 32px -8px rgba(6, 182, 212, 0.5);
+    transition:
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+  }
+  .glow-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px -8px rgba(6, 182, 212, 0.7);
+  }
+
+  /* faint grid texture */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* faint dotted texture */
+  .bg-dots {
+    background-image: radial-gradient(
+      rgba(148, 163, 184, 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* thin card border helper */
+  .card-border {
+    border: 1px solid rgba(148, 163, 184, 0.12);
+  }
+}
